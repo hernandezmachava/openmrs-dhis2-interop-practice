@@ -1,0 +1,28 @@
+{
+  "dataElements": [
+    {"id": "dzTyh1O6WrW", "name": "MH - ADX Patients weighed", "shortName": "MH ADX Weighed", "valueType": "INTEGER", "aggregationType": "SUM", "domainType": "AGGREGATE"},
+    {"id": "Q4Xl1W37XOA", "name": "MH - ADX Patients started TB treatment", "shortName": "MH ADX Started TB Rx", "valueType": "INTEGER", "aggregationType": "SUM", "domainType": "AGGREGATE"},
+    {"id": "n8qpzdStVcF", "name": "MH - ADX Patients on TB treatment", "shortName": "MH ADX On TB Rx", "valueType": "INTEGER", "aggregationType": "SUM", "domainType": "AGGREGATE"},
+    {"id": "HlgzJ96pcdk", "name": "MH - ADX Patients with allergy recorded", "shortName": "MH ADX Allergy", "valueType": "INTEGER", "aggregationType": "SUM", "domainType": "AGGREGATE"},
+    {"id": "vu3OXIXyyzq", "name": "MH - ADX Total observations", "shortName": "MH ADX Observations", "valueType": "INTEGER", "aggregationType": "SUM", "domainType": "AGGREGATE"}
+  ],
+  "dataSets": [
+    {
+      "id": "nejMHRvgNJC",
+      "name": "MH - ADX Aggregate Monthly",
+      "shortName": "MH ADX Monthly",
+      "periodType": "Monthly",
+      "openFuturePeriods": 12,
+      "expiryDays": 0,
+      "timelyDays": 15,
+      "dataSetElements": [
+        {"dataElement": {"id": "dzTyh1O6WrW"}},
+        {"dataElement": {"id": "Q4Xl1W37XOA"}},
+        {"dataElement": {"id": "n8qpzdStVcF"}},
+        {"dataElement": {"id": "HlgzJ96pcdk"}},
+        {"dataElement": {"id": "vu3OXIXyyzq"}}
+      ],
+      "organisationUnits": [{"id": "DiszpKrYNg8"}]
+    }
+  ]
+}
