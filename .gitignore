@@ -9,3 +9,21 @@ output/
 metadata_*.json
 dhis2_*.json
 sync_state.json
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets / local
+.env
+.env.*
+
+# Local run outputs - never commit
+output/
+*.log
+metadata_*.json
+dhis2_*.json
+sync_state.json
+integration/state/
+integration/output/
