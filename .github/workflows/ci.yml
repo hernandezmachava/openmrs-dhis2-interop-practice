@@ -1,0 +1,42 @@
+
+name: Interop CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate JSON metadata
+        run: |
+          python3 -m json.tool tracker_metadata.json > /dev/null
+          python3 -m json.tool adx_metadata.json > /dev/null
+          echo "JSON OK"
+
+      - name: Compile Python
+        run: |
+          python3 -m py_compile openmrs_to_dhis2.py hl7_to_fhir.py hl7_practice.py openmrs_to_adx.py
+          echo "Python compile OK"
+
+      - name: Dry-run HL7 to FHIR transform (no live POST)
+        run: |
+          python3 hl7_to_fhir.py hl7/01_adt_a04_new_patient.hl7
+          python3 hl7_to_fhir.py hl7/03_oru_weight_joao.hl7
+          echo "HL7 dry-run OK"
+
+      - name: No hardcoded demo secrets check
+        run: |
+          # Fail if a real-looking secret is committed
+          ! grep -R "Admin123" --include="*.py" . || (echo "Found hardcoded password"; exit 1)
+          echo "Secrets check OK"
